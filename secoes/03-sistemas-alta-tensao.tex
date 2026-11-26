@@ -1,0 +1,371 @@
+\chapter{Sistemas de Ensaio do Pátio de Alta Tensão}
+\label{cap:sistemas}
+
+O pátio principal de ensaios do LEAT concentra três grandes sistemas de geração
+de alta e extra alta tensão, cada qual projetado para reproduzir solicitações
+elétricas específicas encontradas na operação real de sistemas de potência
+\cite{visita2018}. A Tabela~\ref{tab:resumo-sistemas} sintetiza as principais
+especificações técnicas desses três sistemas.
+
+\begin{table}[htb]
+	\centering
+	\caption{Síntese das especificações dos principais sistemas de ensaio do LEAT/UFPA.}
+	\label{tab:resumo-sistemas}
+	{\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X c c c >{\centering\arraybackslash}p{3.2cm}@{}}
+		\toprule
+		\textbf{Sistema} & \textbf{Excitação} & \textbf{Estágios / Módulos} & \textbf{Tensão máx.} & \textbf{Corrente / Energia} \\
+		\midrule
+		Fonte Série Ressonante (FSR) & CA \SI{60}{\hertz} & 2 módulos & \SI{800}{\kilo\volt} & \SI{10}{\ampere} (série) / \SI{20}{\ampere} (paralelo) \\
+		Gerador de Impulso de Tensão (GIT) & Impulsiva & 18 estágios & \SI{3,6}{\mega\volt}* & \SI{540}{\kilo\joule} \\
+		Gerador de Impulso de Corrente (GIC) & Impulsiva & 12 estágios & \SI{1,2}{\mega\volt} & até \SI{10}{\kilo\ampere} \\
+		\bottomrule
+	\end{tabularx}}
+	\fonte{Adaptado da apresentação técnica do LEAT/UFPA. *Sistema de medição do GIT limitado a \SI{2,4}{\mega\volt}.}
+\end{table}
+
+\section{Sistema Série Ressonante (FSR)}
+\label{sec:fsr}
+
+O Sistema Série Ressonante é utilizado em ensaios de tensão aplicada, descargas
+parciais e suportabilidade dielétrica de equipamentos submetidos a altas tensões
+senoidais na frequência industrial de \SI{60}{\hertz}. Sendo o único sistema do
+laboratório operando continuamente em frequência industrial, permite a aplicação
+de sua tensão nominal por até \SI{1}{\hour}, até 6 vezes por dia, o que o torna
+adequado para ensaios em transformadores de potencial, transformadores de
+corrente, cabos e isoladores, nos quais defeitos incipientes podem demandar
+dezenas de minutos para se manifestar.
+
+A arquitetura em blocos do sistema completo é representada na
+Figura~\ref{fig:esquematico-fsr}.
+
+\begin{figure}[htb]
+	\centering
+	\caption{Diagrama em blocos do sistema série ressonante do LEAT.}
+	\label{fig:esquematico-fsr}
+	\resizebox{\textwidth}{!}{%
+	\begin{tikzpicture}[
+		node distance=0.45cm,
+		block/.style={draw, thick, rectangle, minimum height=1.35cm, minimum width=1.65cm, align=center, font=\footnotesize, fill=gray!8},
+		tallblock/.style={draw, thick, rectangle, minimum height=2.1cm, minimum width=1.85cm, align=center, font=\footnotesize, fill=blue!6}
+	]
+		\node (in) [align=center, font=\footnotesize] {\SI{3,3}{\kilo\volt}\\CA};
+		\node (iso) [block, right=0.55cm of in] {Transf.\\Isolador};
+		\node (reg) [block, right=of iso] {Transf.\\Regulador};
+		\node (fil) [block, right=of reg] {Filtro};
+		\node (exc) [block, right=of fil] {Transf.\\Excitador};
+		\node (fsr) [tallblock, right=of exc] {Fonte\\Série\\Ressonante};
+		\node (div) [tallblock, right=of fsr] {Divisor de\\Tensão\\Capacitivo};
+		\node (obj) [block, right=0.55cm of div, dashed, fill=white] {Objeto\\sob\\Ensaio};
+
+		\draw[-{Stealth[length=2.2mm]}, thick] (in) -- (iso);
+		\draw[-{Stealth[length=2.2mm]}, thick] (iso) -- (reg);
+		\draw[-{Stealth[length=2.2mm]}, thick] (reg) -- (fil);
+		\draw[-{Stealth[length=2.2mm]}, thick] (fil) -- (exc);
+		\draw[-{Stealth[length=2.2mm]}, thick] (exc) -- (fsr);
+		\draw[-{Stealth[length=2.2mm]}, thick] (fsr) -- (div);
+		\draw[-{Stealth[length=2.2mm]}, thick] (div) -- (obj);
+	\end{tikzpicture}%
+	}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+A alimentação elétrica tem origem na subestação em tensão alternada senoidal de
+\SI{3,3}{\kilo\volt} (valor eficaz), ingressando inicialmente no
+\textbf{transformador isolador}. Sua função principal é isolar galvanicamente o
+circuito de ensaio da rede da concessionária, atenuando ruídos externos e
+mantendo a relação unitária (\SI{3,3}{\kilo\volt} na saída).
+
+Em seguida, o sinal alimenta o \textbf{transformador regulador}, equipado
+internamente com um mecanismo motorizado capaz de variar continuamente a relação
+de espiras efetiva entre seus enrolamentos primário e secundário. Conforme a
+relação fundamental de um transformador ideal \cite{fitzgerald2006,eletricatotal2024},
+expressa na Equação~\eqref{eq:relacao-espiras}, ajusta-se com precisão a tensão
+entregue ao estágio subsequente:
+\begin{equation}
+	\frac{N_1}{N_2} = \frac{V_1}{V_2}
+	\label{eq:relacao-espiras}
+\end{equation}
+em que $V_1$ e $V_2$ correspondem às tensões nos terminais primário e secundário
+do regulador, e $N_1$ e $N_2$ representam os respectivos números de espiras.
+
+Na saída do regulador, a tensão passa por um \textbf{filtro} passa-baixas que
+atua como segundo estágio de supressão de ruídos e componentes harmônicas,
+assegurando uma forma de onda senoidal pura na entrada do transformador
+excitador. A Figura~\ref{fig:equipamentos-fsr} exibe o conjunto do regulador de
+tensão e do filtro instalados no pátio do laboratório.
+
+\begin{figure}[htb]
+	\centering
+	\caption{Estágios de condicionamento da Fonte Série Ressonante: regulador de tensão (ao fundo) e filtro de harmônicos (à frente).}
+	\label{fig:equipamentos-fsr}
+	\includegraphics[height=8.8cm,keepaspectratio]{equipamentos_fonte_ressonante.jpg}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+O último elemento anterior à torre ressonante é o \textbf{transformador
+excitador}, cuja relação de espiras de $1{:}10$ eleva a tensão de saída do
+filtro por um fator de dez ($V'_2 = 10 V'_1$), podendo fornecer até cerca de
+\SI{33}{\kilo\volt} para excitar a entrada da Fonte Série Ressonante.
+
+A \textbf{Fonte Série Ressonante} propriamente dita comporta-se como um grande
+reator indutivo variável, estruturado em dois módulos reatores empilhados
+(fabricante Hipotronics), cada qual contendo um circuito magnético com
+entreferro (\textit{gap}) ajustável mecanicamente por meio de uma haste de aço
+inoxidável, conforme esquematizado na Figura~\ref{fig:nucleo-gap}.
+
+\begin{figure}[htb]
+	\centering
+	\caption{Representação esquemática em corte transversal de um módulo reator com entreferro variável.}
+	\label{fig:nucleo-gap}
+	\begin{tikzpicture}[scale=0.95]
+		% Núcleo esquerdo em C
+		\draw[thick, fill=gray!20] (0,0) -- (2.2,0) -- (2.2,0.55) -- (0.6,0.55) -- (0.6,2.45) -- (2.2,2.45) -- (2.2,3.0) -- (0,3.0) -- cycle;
+		% Núcleo direito em C
+		\draw[thick, fill=gray!20] (3.0,0) -- (5.2,0) -- (5.2,3.0) -- (3.0,3.0) -- (3.0,2.45) -- (4.6,2.45) -- (4.6,0.55) -- (3.0,0.55) -- cycle;
+		% Enrolamento / Núcleo do reator
+		\node[align=center, font=\small] at (2.6,1.5) {Enrolamento\\do reator};
+		% Haste rosqueada inferior
+		\draw[thick, fill=gray!5] (-0.7,-0.45) rectangle (5.9,-0.2);
+		\foreach \x in {-0.5,-0.2,0.1,0.4,0.7,1.0,1.3,1.6,1.9,2.2,2.5,2.8,3.1,3.4,3.7,4.0,4.3,4.6,4.9,5.2,5.5} {
+			\draw (\x,-0.45) -- (\x+0.15,-0.2);
+		}
+		% Anotações
+		\draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, blue] (2.2,2.72) -- (3.0,2.72) node[midway, above=10pt, font=\footnotesize, black] {Entreferro ($g$)};
+		\draw[-{Stealth[length=2mm]}, thick] (6.3,2.5) -- (5.25,2.5);
+		\node[right, font=\footnotesize, align=left] at (6.3,2.5) {Núcleo\\ferromagnético};
+		\draw[-{Stealth[length=2mm]}, thick] (-1.2,-0.32) -- (-0.72,-0.32);
+		\node[left, font=\footnotesize, align=right] at (-1.2,-0.32) {Haste de aço\\inoxidável};
+	\end{tikzpicture}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+A partir da teoria de circuitos magnéticos \cite{fitzgerald2006}, desprezando a
+relutância do aço em face da elevada relutância do ar no entreferro, a
+indutância $L$ e a reatância indutiva $X_L$ são dadas pelas
+Equações~\eqref{eq:indutancia} e~\eqref{eq:reatancia}:
+\begin{equation}
+	L = \frac{N^2}{\mathcal{R}_{\text{tot}}} \approx \frac{N^2 \mu_0 A_g}{g}
+	\label{eq:indutancia}
+\end{equation}
+\begin{equation}
+	X_L = \omega L = 2\pi f L
+	\label{eq:reatancia}
+\end{equation}
+em que $N$ é o número de espiras da bobina do reator, $\mathcal{R}_{\text{tot}}$
+é a relutância total do circuito magnético, $\mu_0$ é a permeabilidade magnética
+do ar, $A_g$ é a área transversal do entreferro e $g$ é o comprimento do
+entreferro. Como $L \propto 1/g$ e $X_L \propto L$, o acionamento motorizado da
+haste varia o \textit{gap} e permite sintonizar continuamente o valor de $X_L$.
+
+Cada módulo reator possui capacidade nominal de \SI{400}{\kilo\volt},
+\SI{10}{\ampere} e \SI{4000}{kVA}. Em configuração série, os dois
+módulos atingem até \SI{800}{\kilo\volt} com corrente de até \SI{10}{\ampere};
+em configuração paralelo, alcançam até \SI{400}{\kilo\volt} com corrente de até
+\SI{20}{\ampere}. Conectados em paralelo com a saída da fonte encontram-se o
+\textbf{divisor de tensão capacitivo} (constituído por capacitores de alta e de
+baixa tensão em série numa mesma coluna, responsável por rebaixar a tensão para
+medição segura na sala de controle) e o \textbf{objeto sob ensaio}, interligados
+por um condutor rígido de alta tensão com eletrodos toroidais anti-corona.
+
+Uma vez que o paralelo entre o divisor capacitivo, o condutor e o objeto sob
+ensaio define uma reatância capacitiva equivalente fixa $X_C$, o ajuste do
+entreferro permite estabelecer a condição de ressonância série
+\cite{engeletrica2024}:
+\begin{equation}
+	X_L = X_C
+	\label{eq:ressonancia}
+\end{equation}
+Na sintonia exata, as reatâncias se cancelam, a potência reativa líquida
+fornecida pela alimentação torna-se nula, a tensão e a corrente de entrada ficam
+em fase e o sistema exige da fonte excitadora apenas a potência ativa associada
+às perdas, gerando uma elevada amplificação de tensão nos terminais do objeto
+sob ensaio. A Figura~\ref{fig:fsr-conjunto} apresenta a torre da Fonte Série
+Ressonante junto ao transformador excitador (à esquerda) e o acoplamento das
+bobinas/módulos de ajuste de reatância ao divisor de tensão capacitivo (à
+direita).
+
+\begin{figure}[htb]
+	\centering
+	\caption{Sistema Série Ressonante instalado no pátio de ensaios do LEAT.}
+	\label{fig:fsr-conjunto}
+	\begin{minipage}[t]{0.46\textwidth}
+		\centering
+		\includegraphics[height=8.6cm,keepaspectratio]{fonte_ressonante.jpg}
+		\par\smallskip
+		{\small (a) Torre da Fonte Série Ressonante (dois módulos reatores) e transformador excitador na base à direita.}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.46\textwidth}
+		\centering
+		\includegraphics[height=8.6cm,keepaspectratio]{bobinas_de_ajuste_de_reatancia.jpg}
+		\par\smallskip
+		{\small (b) Acoplamento entre as bobinas de ajuste de reatância da FSR (à direita) e o divisor de tensão capacitivo (ao centro).}
+	\end{minipage}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+\section{Sistema de Impulso de Tensão (GIT)}
+\label{sec:git}
+
+O Sistema de Impulso de Tensão é destinado à simulação de sobretensões
+transitórias rápidas, como descargas atmosféricas e surtos de manobra na rede,
+avaliando a suportabilidade dielétrica de dispositivos elétricos em ensaios a
+vazio (circuito aberto), conforme procedimentos estabelecidos pela norma ABNT
+NBR 6939 \cite{nbr6939}.
+
+O GIT do LEAT (fabricante Haefely) é estruturado em \textbf{18 estágios}, cada
+um equipado com dois capacitores de \SI{100}{\kilo\volt}, podendo ser carregado
+em até \SI{200}{\kilo\volt} por estágio para impulsos atmosféricos e até
+\SI{180}{\kilo\volt} por estágio para impulsos de manobra. Com isso, o gerador
+atinge tensão nominal de até \SI{3,6}{\mega\volt} (com sistema de medição
+limitado a \SI{2,4}{\mega\volt}) e energia armazenada máxima de
+\SI{540}{\kilo\joule}. A Figura~\ref{fig:esquematico-git} mostra o diagrama em
+blocos do sistema completo.
+
+\begin{figure}[htb]
+	\centering
+	\caption{Diagrama em blocos do sistema de impulso de tensão do LEAT.}
+	\label{fig:esquematico-git}
+	\resizebox{0.95\textwidth}{!}{%
+	\begin{tikzpicture}[
+		node distance=0.55cm,
+		block/.style={draw, thick, rectangle, minimum height=1.5cm, minimum width=2.2cm, align=center, font=\footnotesize, fill=gray!8},
+		mainblock/.style={draw, thick, rectangle, minimum height=1.85cm, minimum width=2.4cm, align=center, font=\footnotesize, fill=blue!6}
+	]
+		\node (ret) [block] {Transformador\\Retificador\\(CA/CC)};
+		\node (git) [mainblock, right=of ret] {Gerador de\\Impulso de\\Tensão (Marx)};
+		\node (div) [block, right=of git] {Divisor de\\Tensão\\Capacitivo};
+		\node (gap) [block, right=of div] {\textit{Chopping}\\ \textit{Gap}};
+		\node (obj) [block, right=of gap, dashed, fill=white] {Objeto\\sob\\Ensaio};
+
+		\draw[-{Stealth[length=2.2mm]}, thick] (ret) -- (git);
+		\draw[-{Stealth[length=2.2mm]}, thick] (git) -- (div);
+		\draw[-{Stealth[length=2.2mm]}, thick] (div) -- (gap);
+		\draw[-{Stealth[length=2.2mm]}, thick] (gap) -- (obj);
+	\end{tikzpicture}%
+	}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+O processo inicia-se no \textbf{transformador retificador CA/CC}, que converte a
+tensão alternada de entrada em tensão contínua de até \SI{200}{\kilo\volt} para
+carregar em paralelo os capacitores dos estágios selecionados pelo operador. O
+aterramento e o desaterramento do banco de capacitores são controlados por um
+sistema motorizado composto por três fitas dotadas de uma porção metálica
+condutora e outra porção isolante polimérica (epóxi); antes do ensaio, as fitas
+são recolhidas para a seção isolante, desaterrando o banco de capacitores.
+
+Seu princípio elétrico baseia-se no \textbf{circuito multiplicador de Marx}
+\cite{barradas2017}, ilustrado de forma simplificada para três estágios na
+Figura~\ref{fig:circuito-marx}. Cada estágio conta com um par de esferas
+metálicas separadas por um pequeno espaçamento de ar (\textit{gap}), atuando
+como chaves centelhadoras ($G_1, G_2, G_3$). Quando o centelhador auxiliar de
+disparo no primeiro estágio é acionado, provoca uma perturbação que reduz a
+rigidez dielétrica do ar em $G_1$ e fecha o circuito. A soma imediata das
+tensões dos capacitores ($V_{C1} + V_{C2}$) excede a rigidez do segundo
+\textit{gap} ($G_2$), desencadeando uma reação em cascata que conecta
+instantaneamente todos os estágios carregados em série, aplicando a soma das
+tensões sobre o objeto sob ensaio.
+
+\begin{figure}[htb]
+	\centering
+	\caption{Circuito elétrico simplificado de três estágios do gerador de impulso de tensão (circuito de Marx).}
+	\label{fig:circuito-marx}
+	\resizebox{0.92\textwidth}{!}{%
+	\begin{circuitikz}[american, scale=0.95]
+		\draw (0,0) node[left] {$-$} to[short, o-] (10.5,0);
+		\draw (0,3) node[left] {$+$} to[R, l=$R_{c1}$, o-*] (2.5,3)
+			to[R, l=$R_{c2}$, -*] (5.5,3)
+			to[R, l=$R_{c3}$, -*] (8.5,3)
+			to[R, l=$R_s$] (11,3) -- (11.5,3);
+
+		% Capacitores de carga
+		\draw (2.5,3) to[C, l_=$C_1$, *-*] (2.5,0);
+		\draw (5.5,3) to[C, l_=$C_2$, *-*] (5.5,0);
+		\draw (8.5,3) to[C, l_=$C_3$, *-*] (8.5,0);
+
+		% Centelhadores diagonais simplificados
+		\draw (2.5,3) -- (3.8,2.0) node[circle, draw, fill=white, inner sep=2pt] {};
+		\draw (5.5,0) -- (4.2,1.5) node[circle, draw, fill=white, inner sep=2pt] {};
+		\node[font=\footnotesize] at (4.45,2.05) {$G_1$};
+
+		\draw (5.5,3) -- (6.8,2.0) node[circle, draw, fill=white, inner sep=2pt] {};
+		\draw (8.5,0) -- (7.2,1.5) node[circle, draw, fill=white, inner sep=2pt] {};
+		\node[font=\footnotesize] at (7.45,2.05) {$G_2$};
+
+		\draw (8.5,3) -- (9.8,2.0) node[circle, draw, fill=white, inner sep=2pt] {};
+		\draw (10.5,0) -- (10.1,1.5) node[circle, draw, fill=white, inner sep=2pt] {};
+		\node[font=\footnotesize] at (10.35,2.05) {$G_3$};
+
+		% Estágio de cauda e objeto sob ensaio
+		\draw (11.5,3) to[R, l=$R_p$, *-*] (11.5,0) -- (10.5,0);
+		\draw (11.5,3) -- (13.0,3) to[C, l=$C_b$] (13.0,0) -- (11.5,0);
+		\draw (11.5,0) node[ground]{};
+		\node[left] at (-0.1,1.5) {$V_0$};
+	\end{circuitikz}%
+	}
+	\fonte{Adaptado de \citeonline{barradas2017}.}
+\end{figure}
+
+De acordo com as especificações normativas para impulso atmosférico pleno, a
+forma de onda deve apresentar tempo de frente (subida) $T_1 = \SI{1,2}{\micro\second}$
+e tempo de cauda (descida até metade do valor de pico) $T_2 = \SI{50}{\micro\second}$.
+O ajuste de $T_1$ é realizado mediante alteração dos resistores em série ($R_s$),
+enquanto o ajuste de $T_2$ ocorre pela troca dos resistores em paralelo ($R_p$).
+Completam o sistema um \textbf{divisor de tensão capacitivo} em paralelo, para
+aquisição da forma de onda na sala de controle, e um \textbf{\textit{chopping gap}},
+cuja função é interromper abruptamente o pulso quando se deseja realizar ensaios
+de impulso cortado na frente ou na cauda da onda.
+
+A Figura~\ref{fig:git-conjunto} apresenta a torre principal do Gerador de
+Impulso de Tensão com seu transformador retificador (à esquerda) e o divisor de
+tensão capacitivo auxiliar acoplado à montagem de ensaio (à direita).
+
+\begin{figure}[htb]
+	\centering
+	\caption{Sistema de Impulso de Tensão (GIT) e equipamento auxiliar de medição no LEAT.}
+	\label{fig:git-conjunto}
+	\begin{minipage}[t]{0.46\textwidth}
+		\centering
+		\includegraphics[height=8.6cm,keepaspectratio]{sistema_impulso_de_tensao.jpg}
+		\par\smallskip
+		{\small (a) Gerador de Impulso de Tensão de 18 estágios, transformador retificador CA/CC em primeiro plano e \textit{chopping gap} ao fundo.}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.46\textwidth}
+		\centering
+		\includegraphics[height=8.6cm,keepaspectratio]{equipamento-auxiliar-fonte-impulsiva-de-tensao.jpg}
+		\par\smallskip
+		{\small (b) Equipamento auxiliar da fonte impulsiva de tensão: divisor de tensão capacitivo Haefely e arranjo de medição.}
+	\end{minipage}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+\section{Sistema de Impulso de Corrente (GIC)}
+\label{sec:gic}
+
+O Sistema de Impulso de Corrente (Figura~\ref{fig:gic}) é composto por
+\textbf{12 estágios} e deriva de uma adaptação construtiva do gerador de impulso
+de tensão, na qual os resistores em paralelo são substituídos por indutores para
+conformar pulsos de corrente de grande amplitude. Cada estágio pode ser
+carregado com até \SI{100}{\kilo\volt}, resultando em uma tensão máxima de saída
+de \SI{1,2}{\mega\volt} e correntes impulsivas de até \SI{10}{\kilo\ampere}.
+
+\begin{figure}[htb]
+	\centering
+	\caption{Gerador de Impulso de Corrente (GIC) de 12 estágios, transformador retificador à esquerda e divisor de tensão à direita.}
+	\label{fig:gic}
+	\includegraphics[height=8.8cm,keepaspectratio]{fonte_impulsiva_de_corrente.jpg}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Diferentemente do GIT, cujos ensaios ocorrem predominantemente em circuito
+aberto, o GIC é empregado em ensaios em circuito fechado voltados a dispositivos
+de caráter resistivo ou não linear --- com destaque para para-raios de sistemas
+de transmissão e distribuição ---, nos quais se avalia a capacidade de condução
+de surtos de corrente e a tensão residual resultante. O sistema dispõe de um
+transformador retificador para alimentação, um divisor de tensão para leitura da
+tensão nos terminais do objeto sob ensaio e um \textit{shunt} resistivo de baixa
+indutância responsável pela medição precisa da corrente impulsiva transmitida à
+sala de controle.

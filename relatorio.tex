@@ -1,0 +1,231 @@
+% ------------------------------------------------------------------------
+% Relatório Técnico - Visita Técnica ao LEAT/UFPA
+% Conformidade com ABNT NBR 10719:2015 utilizando abnTeX2
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,				% tamanho da fonte
+	oneside,			% impressão apenas frente (evita páginas em branco em PDF)
+	a4paper,			% tamanho do papel
+	% -- opções da classe abntex2 --
+	chapter=TITLE,		% títulos de capítulos em letras maiúsculas
+	% -- opções do pacote babel --
+	brazil,				% idioma principal (pt-BR)
+	]{abntex2}
+
+% ---
+% PACOTES FUNDAMENTAIS
+% ---
+\usepackage{lmodern}			% Fonte Latin Modern
+\usepackage[T1]{fontenc}		% Seleção de códigos de fonte
+\usepackage[utf8]{inputenc}		% Codificação UTF-8
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos e imagens
+\graphicspath{{figuras/}}		% Diretório de figuras
+\usepackage{microtype}			% Melhorias de justificação
+
+% ---
+% PACOTES MATEMÁTICOS, TABELAS E DIAGRAMAS
+% ---
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{siunitx}
+\sisetup{
+	output-decimal-marker = {,},
+	per-mode = symbol,
+	detect-all
+}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage[siunitx,RPvoltages]{circuitikz}
+
+% ---
+% PACOTES DE CITAÇÕES (PADRÃO ABNT)
+% ---
+\usepackage[brazilian,hyperpageref]{backref}
+\usepackage[alf]{abntex2cite}
+
+% ---
+% CONFIGURAÇÕES DO PACOTE BACKREF
+% ---
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+\renewcommand{\backref}{}
+\renewcommand*{\backrefalt}[4]{%
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}
+
+% ---
+% DADOS PARA CAPA E FOLHA DE ROSTO
+% ---
+\titulo{Relatório da Visita Técnica ao Laboratório de Alta e Extra Alta Tensão da UFPA}
+% TODO: Substitua pelo seu nome completo e número de matrícula
+\autor{José de Deus e Silva Neto}
+\local{Belém -- PA}
+\data{2026}
+\instituicao{%
+	Universidade Federal do Pará -- UFPA
+	\par
+	Instituto de Tecnologia -- ITEC
+	\par
+	Faculdade de Engenharia Elétrica -- FEEB
+	\par
+	Disciplina: Conversão de Energia I}
+\tipotrabalho{Relatório técnico}
+\preambulo{Relatório técnico apresentado ao curso de Engenharia Elétrica, do
+Instituto de Tecnologia da Universidade Federal do Pará (UFPA), como requisito
+de avaliação parcial da disciplina de Conversão de Energia I, ministrada pelo
+Prof.\ Dr.\ Marcus Vinnicius Alves Nunes.}
+
+% ---
+% CONFIGURAÇÕES DE APARÊNCIA DO PDF FINAL
+% ---
+\definecolor{blue}{RGB}{41,5,195}
+
+\makeatletter
+\hypersetup{
+	pdftitle={\@title},
+	pdfauthor={\@author},
+	pdfsubject={\imprimirpreambulo},
+	pdfcreator={LaTeX with abnTeX2},
+	pdfkeywords={LEAT, UFPA, alta tensão, conversão de energia, fonte série ressonante, gerador de impulso, relatório técnico},
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=blue,
+	filecolor=magenta,
+	urlcolor=blue,
+	bookmarksdepth=4
+}
+\makeatother
+
+% ---
+% ESPAÇAMENTOS ENTRE LINHAS E PARÁGRAFOS
+% ---
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+
+% ---
+% INÍCIO DO DOCUMENTO
+% ---
+\begin{document}
+
+\selectlanguage{brazil}
+\frenchspacing
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+\pretextual
+
+% Capa
+\imprimircapa
+
+% Folha de rosto
+\imprimirfolhaderosto
+
+% Resumo (obrigatório conforme ABNT NBR 10719:2015)
+\setlength{\absparsep}{18pt}
+\begin{resumo}
+Este relatório técnico descreve a visita técnica realizada pela turma da
+disciplina de Conversão de Energia~I, do curso de Engenharia Elétrica da
+Universidade Federal do Pará (UFPA), ao Laboratório de Alta e Extra Alta Tensão
+(LEAT), localizado no Parque de Ciência e Tecnologia do Guamá (PCT--Guamá). O
+objetivo da atividade foi apresentar a infraestrutura do laboratório e consolidar,
+de forma prática, os conceitos teóricos relativos a circuitos magnéticos,
+transformadores e fenômenos em alta tensão. São descritos os equipamentos da
+subestação abrigada e do pátio externo --- incluindo disjuntor a vácuo, relé de
+proteção, transformadores de instrumentação e transformadores com isolação em
+resina epóxi e em óleo mineral ---, bem como os três principais sistemas de ensaio
+do pátio de alta tensão: a Fonte Série Ressonante (FSR), o Gerador de Impulso de
+Tensão (GIT) e o Gerador de Impulso de Corrente (GIC). Por fim, detalham-se as
+montagens experimentais observadas em cabos condutores de alumínio (ensaio de
+efeito corona em gaiola cilíndrica e ensaio térmico por efeito Joule) e os
+ensaios característicos de suportabilidade dielétrica em frequência industrial e
+sob impulso atmosférico realizados no laboratório.
+
+\vspace{\onelineskip}
+\noindent
+\textbf{Palavras-chave}: Alta tensão. LEAT. Fonte série ressonante. Gerador de
+impulso. Transformadores. Efeito corona.
+\end{resumo}
+
+% Lista de ilustrações
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+% Lista de tabelas
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+% Lista de abreviaturas e siglas
+\begin{siglas}
+	\item[ABNT] Associação Brasileira de Normas Técnicas
+	\item[CA] Corrente Alternada
+	\item[CC] Corrente Contínua
+	\item[FEEB] Faculdade de Engenharia Elétrica e Biomédica
+	\item[FINEP] Financiadora de Estudos e Projetos
+	\item[FSR] Fonte Série Ressonante
+	\item[GIC] Gerador de Impulso de Corrente
+	\item[GIT] Gerador de Impulso de Tensão
+	\item[ITEC] Instituto de Tecnologia
+	\item[LEAT] Laboratório de Alta e Extra Alta Tensão
+	\item[NBI] Nível Básico de Isolamento
+	\item[NBR] Norma Brasileira
+	\item[PCT--Guamá] Parque de Ciência e Tecnologia do Guamá
+	\item[TC] Transformador de Corrente
+	\item[TP] Transformador de Potencial
+	\item[UFPA] Universidade Federal do Pará
+\end{siglas}
+
+% Lista de símbolos
+\begin{simbolos}
+	\item[$A_g$] Área da seção transversal do entreferro
+	\item[$g$] Comprimento do entreferro (\textit{gap}) do núcleo magnético
+	\item[$I$] Corrente elétrica
+	\item[$L$] Indutância
+	\item[$N_1, N_2$] Número de espiras dos enrolamentos primário e secundário
+	\item[$P$] Potência elétrica dissipada
+	\item[$R$] Resistência elétrica
+	\item[$\mathcal{R}_{\text{tot}}$] Relutância magnética total do circuito magnético
+	\item[$T_1, T_2$] Tempos de frente (subida) e de cauda (descida) da onda impulsiva
+	\item[$V_1, V_2$] Tensões nos enrolamentos primário e secundário
+	\item[$X_C, X_L$] Reatâncias capacitiva e indutiva
+	\item[$\mu$] Permeabilidade magnética do meio
+	\item[$\omega$] Frequência angular ($\omega = 2\pi f$)
+\end{simbolos}
+
+% Sumário
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+\include{secoes/01-introducao}
+\include{secoes/02-subestacao}
+\include{secoes/03-sistemas-alta-tensao}
+\include{secoes/04-ensaios-experimentos}
+\include{secoes/05-consideracoes-finais}
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+% Referências bibliográficas
+\bibliography{referencias}
+
+\end{document}

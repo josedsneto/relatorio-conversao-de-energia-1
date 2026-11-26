@@ -1,0 +1,30 @@
+# Diretório de compilação
+build/
+
+# PDF gerado na raiz (mantenha figuras/*.pdf versionadas)
+/*.pdf
+!figuras/*.pdf
+
+# Arquivos auxiliares do LaTeX (caso compilado fora do build/)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.brf
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+

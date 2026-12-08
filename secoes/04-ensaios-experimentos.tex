@@ -3,8 +3,7 @@
 
 Durante a visita ao pátio de ensaios do LEAT foram observadas montagens
 experimentais dedicadas à caracterização elétrica e térmica de cabos condutores
-de alumínio, bem como discutidos os ensaios padronizados conduzidos com a Fonte
-Série Ressonante e com o Gerador de Impulso de Tensão.
+de alumínio, detalhadas nas seções a seguir.
 
 \section{Estudo de Efeito Corona em Cabo Condutor de Alumínio}
 \label{sec:exp-corona}
@@ -70,83 +69,3 @@ tensão de forma segura e energeticamente eficiente, enquanto sensores térmicos
 terminais de medição de queda de tensão acoplados ao cabo permitem levantar sua
 curva de elevação de temperatura e aferir sua resistência elétrica e capacidade
 de condução de corrente (ampacidade).
-
-\section{Ensaios Característicos em Alta Tensão no LEAT}
-\label{sec:ensaios-caracteristicos}
-
-Complementando as montagens observadas no pátio, a documentação técnica das
-atividades didáticas do LEAT evidencia os procedimentos executados diretamente a
-partir da sala de controle e aquisição de dados utilizando a FSR e o GIT.
-
-\subsection{Ensaios de Tensão Aplicada em Frequência Industrial (\SI{60}{\hertz})}
-\label{subsec:ensaio-fsr}
-
-Em um ensaio típico a seco com a Fonte Série Ressonante sobre um transformador
-de corrente (TC) de classe \SI{230}{\kilo\volt} de linha (tensão fase--terra de
-$230/\sqrt{3} \approx \SI{133}{\kilo\volt}$, projetado para \SI{132}{\kilo\volt}
-em regime permanente e com Nível Básico de Isolamento de \SI{460}{\kilo\volt}),
-eleva-se gradativamente a tensão na saída do regulador enquanto o operador
-mantém o circuito sintonizado na ressonância ($X_L = X_C$) por meio do indicador
-de sintonia no painel de controle. A Tabela~\ref{tab:ensaio-tc} registra um
-conjunto característico de medições obtidas nesse procedimento.
-
-\begin{table}[htb]
-	\centering
-	\caption{Valores típicos obtidos em ensaio de tensão aplicada a \SI{60}{\hertz} com a FSR sobre transformador de corrente.}
-	\label{tab:ensaio-tc}
-	\begin{tabular}{@{}>{\centering\arraybackslash}p{4.3cm} >{\centering\arraybackslash}p{4.3cm} >{\centering\arraybackslash}p{4.3cm}@{}}
-		\toprule
-		\textbf{Tensão na saída do regulador [\si{\volt}]} & \textbf{Tensão na saída do excitador [\si{\kilo\volt}]} & \textbf{Tensão na saída do sistema [\si{\kilo\volt}]} \\
-		\midrule
-		\num{14,0}  & \num{0,76} & \num{2,58}  \\
-		\num{25,9}  & \num{0,89} & \num{7,56}  \\
-		\num{27,0}  & \num{0,90} & \num{12,30} \\
-		\num{123,2} & \num{1,85} & \num{101,7} \\
-		\num{154,2} & \num{2,16} & \num{132,5} \\
-		\bottomrule
-	\end{tabular}
-	\fonte{Dados de referência de ensaios didáticos no LEAT/UFPA.}
-\end{table}
-
-Nota-se que, variando-se o entreferro dos módulos reatores fora do ponto ótimo
-de sintonia, a tensão de saída cai acentuadamente mesmo mantendo-se praticamente
-constante a tensão do regulador (por exemplo, de \SI{100,2}{\kilo\volt} para
-\SI{62,54}{\kilo\volt}), comprovando na prática a sensibilidade do fator de
-amplificação à condição de ressonância. Acima de \SI{132,5}{\kilo\volt},
-tornam-se audíveis os estalos característicos do efeito corona nas proximidades
-das ferragens de alta tensão, sem comprometimento da isolação do TC devido à sua
-ampla margem de NBI.
-
-De maneira análoga, em ensaios demonstrativos com arranjo \textbf{ponta-plano}
-alimentado pela FSR --- no qual uma haste metálica energizada é posicionada a
-cerca de \SI{65}{\milli\meter} de um disco plano aterrado ---, observa-se a
-evolução progressiva do efeito corona seguida pela ionização completa do canal
-de ar e consequente disrupção (\textit{flashover}) por arco voltaico em torno de
-\SI{270}{\kilo\volt}, ilustrando os riscos de aproximação indevida de estruturas
-aterradas a condutores energizados em alta tensão.
-
-\subsection{Ensaio de Suportabilidade ao Impulso Atmosférico Pleno em Isolador}
-\label{subsec:ensaio-git}
-
-No ensaio de impulso atmosférico com o GIT sobre um isolador polimérico,
-inicialmente aciona-se o sistema motorizado para elevar as fitas isolantes de
-epóxi e desaterrar o banco de capacitores. Configurando-se 12 dos 18 estágios
-disponíveis, observam-se dois regimes de comportamento:
-\begin{itemize}
-	\item \textbf{Suportabilidade sem disrupção}: com carregamento de
-	\SI{35}{\kilo\volt} por estágio, aplica-se um impulso com tensão de pico da
-	ordem de \SI{410}{\kilo\volt} (com tempos medidos em ensaio didático de
-	$T_1 = \SI{1,014}{\micro\second}$ e $T_2 = \SI{46,647}{\micro\second}$). A
-	ausência de colapso abrupto na forma de onda confirma que o isolador suportou
-	a solicitação sem ruptura dielétrica;
-	\item \textbf{Disrupção externa no ar (\textit{flashover})}: elevando-se o
-	carregamento para \SI{40}{\kilo\volt} por estágio (pico próximo de
-	\SI{484}{\kilo\volt}, com corte abrupto na cauda em
-	$T_2 = \SI{7,105}{\micro\second}$), ou em níveis da ordem de
-	\SI{540}{\kilo\volt} para isoladores poliméricos de classe \SI{69}{\kilo\volt},
-	ocorre o rompimento da rigidez dielétrica do ar ao redor do isolador. Quando a
-	descarga contorna externamente o componente somente acima de seu nível básico
-	de isolamento, sem perfurar ou danificar o corpo polimérico, atesta-se que o
-	isolador cumpre adequadamente sua função de coordenação de isolamento
-	\cite{nbr6939}.
-\end{itemize}
